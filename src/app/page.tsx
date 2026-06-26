@@ -3,6 +3,7 @@
 import { Download, FileCode, FileJson, FileText, Package, FolderDown, CheckCircle2, AlertCircle, Palette, Layers, Sparkles } from 'lucide-react'
 
 const fixFiles = [
+  { name: 'PANDUAN-KIWUL.md', desc: 'Panduan lengkap Kiwul (menu, workflow, template JSON, tips) - BARU', icon: FileText, href: '/kiwul-fixes/PANDUAN-KIWUL.md', size: '36 KB', highlight: true },
   { name: 'APPLY-GUIDE.md', desc: 'Panduan lengkap langkah demi langkah (BACA INI DULU)', icon: FileText, href: '/kiwul-fixes/APPLY-GUIDE.md', size: '7.4 KB' },
   { name: 'kiwul-fixes-bundle.zip', desc: 'SEMUA file fix (workflow + proxy + route) dalam satu ZIP', icon: Package, href: '/kiwul-fixes/kiwul-fixes-bundle.zip', size: '74 KB', highlight: true },
   { name: 'image_qwen_image_edit_2509.json', desc: 'Workflow ComfyUI baru (FP8, tanpa AuraFlow)', icon: FileJson, href: '/kiwul-fixes/image_qwen_image_edit_2509.json', size: '4.3 KB' },
