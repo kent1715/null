@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panduan Kiwul Storyboard Studio</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --bg-card: #1e293b;
+    --bg-sidebar: #1e293b;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --primary: #7c3aed;
+    --primary-light: #a78bfa;
+    --violet: #8b5cf6;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --blue: #3b82f6;
+    --border: #334155;
+    --code-bg: #0f172a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* Header */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .header-brand-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--violet), var(--primary));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+  }
+
+  .header-badge {
+    background: var(--primary);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  /* Layout */
+  .layout {
+    display: flex;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 280px;
+    position: sticky;
+    top: 73px;
+    height: calc(100vh - 73px);
+    overflow-y: auto;
+    padding: 2rem 1rem;
+    border-right: 1px solid var(--border);
+    background: var(--bg-sidebar);
+  }
+
+  .sidebar h3 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+    padding-left: 0.5rem;
+  }
+
+  .sidebar nav a {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    margin-bottom: 2px;
+    transition: all 0.15s;
+  }
+
+  .sidebar nav a:hover {
+    background: var(--bg-card);
+    color: var(--text);
+  }
+
+  .sidebar nav a.active {
+    background: var(--primary);
+    color: white;
+  }
+
+  .sidebar nav a .num {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    line-height: 24px;
+    text-align: center;
+    background: var(--bg);
+    color: var(--primary-light);
+    border-radius: 50%;
+    font-size: 0.7rem;
+    font-weight: 700;
+    margin-right: 0.5rem;
+  }
+
+  .sidebar nav a.active .num {
+    background: white;
+    color: var(--primary);
+  }
+
+  /* Main content */
+  .main {
+    flex: 1;
+    padding: 3rem 3rem;
+    max-width: 900px;
+  }
+
+  /* Sections */
+  .section {
+    margin-bottom: 4rem;
+    scroll-margin-top: 90px;
+  }
+
+  .section-title {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, var(--violet), var(--primary-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-subtitle {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .subsection-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .subsection-title::before {
+    content: '';
+    width: 4px;
+    height: 24px;
+    background: var(--primary);
+    border-radius: 2px;
+  }
+
+  /* Cards */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    transition: all 0.2s;
+  }
+
+  .card:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+  }
+
+  .card-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .card-title {
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    font-size: 0.95rem;
+  }
+
+  .card-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* Color-coded columns */
+  .column-card {
+    border-left: 4px solid;
+    padding-left: 1rem;
+  }
+
+  .column-violet { border-left-color: var(--violet); }
+  .column-emerald { border-left-color: var(--emerald); }
+  .column-amber { border-left-color: var(--amber); }
+  .column-blue { border-left-color: var(--blue); }
+
+  /* Code blocks */
+  .code-block {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem;
+    overflow-x: auto;
+    margin: 1rem 0;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  .code-block .comment { color: #64748b; }
+  .code-block .keyword { color: #c084fc; }
+  .code-block .string { color: #86efac; }
+  .code-block .number { color: #fbbf24; }
+
+  /* Tables */
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+  }
+
+  .table th {
+    background: var(--bg-card);
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-weight: 700;
+    border-bottom: 2px solid var(--border);
+    color: var(--primary-light);
+  }
+
+  .table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .table tr:hover td {
+    background: var(--bg-card);
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .badge-violet { background: rgba(139, 92, 246, 0.15); color: var(--violet); }
+  .badge-emerald { background: rgba(16, 185, 129, 0.15); color: var(--emerald); }
+  .badge-amber { background: rgba(245, 158, 11, 0.15); color: var(--amber); }
+  .badge-blue { background: rgba(59, 130, 246, 0.15); color: var(--blue); }
+
+  /* Workflow steps */
+  .workflow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 1.5rem 0;
+  }
+
+  .workflow-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    position: relative;
+    padding-bottom: 1.5rem;
+  }
+
+  .workflow-step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 40px;
+    bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+
+  .workflow-num {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--violet));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+    z-index: 1;
+  }
+
+  .workflow-content {
+    flex: 1;
+    padding-top: 0.5rem;
+  }
+
+  .workflow-title {
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .workflow-desc {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+  }
+
+  /* Alert boxes */
+  .alert {
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+
+  .alert-warning {
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+  }
+
+  .alert-info {
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+  }
+
+  .alert-success {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+  }
+
+  .alert-icon {
+    font-size: 1.25rem;
+    flex-shrink: 0;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding: 3rem 0 2rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 3rem;
+  }
+
+  .hero-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, var(--violet), var(--primary-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .hero-badges {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  /* Architecture diagram */
+  .arch {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    font-family: monospace;
+    font-size: 0.85rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+  }
+
+  .arch .node {
+    color: var(--primary-light);
+    font-weight: 700;
+  }
+
+  .arch .arrow {
+    color: var(--amber);
+  }
+
+  /* Tips */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+
+  .tip-do, .tip-dont {
+    border-radius: 8px;
+    padding: 1rem;
+    font-size: 0.85rem;
+  }
+
+  .tip-do {
+    background: rgba(16, 185, 129, 0.1);
+    border-left: 3px solid var(--emerald);
+  }
+
+  .tip-dont {
+    background: rgba(239, 68, 68, 0.1);
+    border-left: 3px solid #ef4444;
+  }
+
+  .tip-do h4 { color: var(--emerald); margin-bottom: 0.5rem; }
+  .tip-dont h4 { color: #ef4444; margin-bottom: 0.5rem; }
+
+  .tip-do ul, .tip-dont ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .tip-do li, .tip-dont li {
+    padding: 0.25rem 0;
+    color: var(--text-muted);
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .sidebar {
+      display: none;
+    }
+    .main {
+      padding: 2rem 1.5rem;
+    }
+    .tips-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-brand">
+    <div class="header-brand-icon">🎬</div>
+    <span>Kiwul Storyboard Studio</span>
+    <span class="header-badge">Panduan</span>
+  </div>
+  <div style="font-size: 0.85rem; color: var(--text-muted);">
+    Versi 1.0 · Update Juni 2026
+  </div>
+</header>
+
+<!-- Layout -->
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h3>Daftar Isi</h3>
+    <nav>
+      <a href="#pengenalan"><span class="num">1</span>Pengenalan</a>
+      <a href="#menu-ui"><span class="num">2</span>Menu & UI</a>
+      <a href="#workflow"><span class="num">3</span>Workflow</a>
+      <a href="#template-json"><span class="num">4</span>Template JSON</a>
+      <a href="#tips"><span class="num">5</span>Tips & Best Practices</a>
+      <a href="#troubleshooting"><span class="num">6</span>Troubleshooting</a>
+    </nav>
+
+    <h3 style="margin-top: 2rem;">Quick Links</h3>
+    <nav>
+      <a href="#empty-state">Empty State</a>
+      <a href="#header">Header</a>
+      <a href="#empat-kolom">4 Kolom Utama</a>
+      <a href="#image-zoom">Image Zoom</a>
+      <a href="#json-structure">Struktur JSON</a>
+      <a href="#json-template">Template Kosong</a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-icon">🎬</div>
+      <h1>Panduan Lengkap Kiwul</h1>
+      <p>Dokumentasi penggunaan Kiwul Storyboard Studio — dari pengenalan menu, workflow, sampai template JSON.</p>
+      <div class="hero-badges">
+        <span class="badge badge-violet">Next.js 16</span>
+        <span class="badge badge-emerald">Prisma + SQLite</span>
+        <span class="badge badge-amber">Qwen Edit 2509</span>
+        <span class="badge badge-blue">WAN 2.2 i2v</span>
+      </div>
+    </div>
+
+    <!-- Section 1: Pengenalan -->
+    <section class="section" id="pengenalan">
+      <h2 class="section-title">1. Pengenalan Aplikasi</h2>
+      <p class="section-subtitle">Apa itu Kiwul Storyboard Studio dan bagaimana arsitekturnya.</p>
+
+      <h3 class="subsection-title">Apa itu Kiwul?</h3>
+      <p style="margin-bottom: 1rem;">Kiwul Storyboard Studio adalah aplikasi web untuk membuat storyboard konten video secara otomatis. Aplikasi ini meng-generate:</p>
+
+      <div class="card-grid">
+        <div class="card column-card column-emerald">
+          <div class="card-icon">🖼️</div>
+          <div class="card-title">Background Image</div>
+          <div class="card-desc">Lokasi/scene kosong tanpa karakter</div>
+        </div>
+        <div class="card column-card column-amber">
+          <div class="card-icon">🎨</div>
+          <div class="card-title">Action Image</div>
+          <div class="card-desc">Karakter dalam scene (1-2 karakter)</div>
+        </div>
+        <div class="card column-card column-blue">
+          <div class="card-icon">🎬</div>
+          <div class="card-title">Video</div>
+          <div class="card-desc">Animasi 5 detik per scene</div>
+        </div>
+      </div>
+
+      <h3 class="subsection-title">Tech Stack</h3>
+      <table class="table">
+        <thead>
+          <tr><th>Komponen</th><th>Teknologi</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Frontend</td><td>Next.js 16 + TypeScript + Tailwind CSS 4 + shadcn/ui</td></tr>
+          <tr><td>Backend</td><td>Next.js API Routes + Prisma ORM (SQLite)</td></tr>
+          <tr><td>Image Engine</td><td>Qwen-Image-Edit-2509 (FP8) via ComfyUI</td></tr>
+          <tr><td>Video Engine</td><td>WAN 2.2 i2v via ComfyUI</td></tr>
+          <tr><td>State Management</td><td>Zustand</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subsection-title">Arsitektur Sistem</h3>
+      <div class="arch">
+        <span class="node">Browser (UI)</span> <span class="arrow">←→</span> <span class="node">Next.js</span> (port 3000)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="arrow">↓</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Prisma + SQLite DB<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="arrow">↓</span><br>
+        &nbsp;&nbsp;<span class="node">ComfyUI</span> (8188) &nbsp;&nbsp;<span class="node">Proxy 9500</span> (Qwen) &nbsp;&nbsp;<span class="node">Proxy 9200</span> (WAN)
+      </div>
+    </section>
+
+    <!-- Section 2: Menu & UI -->
+    <section class="section" id="menu-ui">
+      <h2 class="section-title">2. Menu & UI</h2>
+      <p class="section-subtitle">Detail setiap menu, toolbar, dan komponen UI.</p>
+
+      <h3 class="subsection-title" id="empty-state">Halaman Utama (Empty State)</h3>
+      <p>Saat pertama kali buka aplikasi, muncul empty state dengan 2 tombol:</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">📂</div>
+          <div class="card-title">Load JSON</div>
+          <div class="card-desc">Buka dialog untuk paste/upload JSON storyboard</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">📁</div>
+          <div class="card-title">Buka Project</div>
+          <div class="card-desc">Buka dialog daftar project yang sudah ada</div>
+        </div>
+      </div>
+
+      <h3 class="subsection-title" id="header">Header (Project Loaded)</h3>
+      <p>Saat project sudah dibuka, header menampilkan:</p>
+      <table class="table">
+        <thead><tr><th>Tombol</th><th>Fungsi</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Project Title</strong></td><td>Klik untuk edit nama project</td></tr>
+          <tr><td><strong>Generate All</strong></td><td>Generate background + image + video semua scene</td></tr>
+          <tr><td><strong>Simpan</strong></td><td>Save semua perubahan scene ke database</td></tr>
+          <tr><td><strong>Preview</strong></td><td>Lihat preview storyboard</td></tr>
+          <tr><td><strong>More (⋯)</strong></td><td>Menu tambahan (export, import, dll)</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subsection-title">Toolbar (TopToolbar)</h3>
+      <div class="card-grid">
+        <div class="card"><div class="card-title">📐 Aspect Ratio</div><div class="card-desc">Ubah rasio (16:9 landscape atau 9:16 portrait)</div></div>
+        <div class="card"><div class="card-title">✅ Validate</div><div class="card-desc">Validasi data scene</div></div>
+        <div class="card"><div class="card-title">📤 Export</div><div class="card-desc">Download storyboard JSON</div></div>
+        <div class="card"><div class="card-title">📊 Job Progress</div><div class="card-desc">Status generate batch</div></div>
+        <div class="card"><div class="card-title">⚙️ Settings</div><div class="card-desc">Buka provider settings</div></div>
+        <div class="card"><div class="card-title">🌙 Theme</div><div class="card-desc">Toggle light/dark mode</div></div>
+      </div>
+
+      <h3 class="subsection-title">Reference Panel</h3>
+      <p>Panel untuk upload reference (karakter, style, location):</p>
+      <table class="table">
+        <thead><tr><th>Tipe</th><th>Fungsi</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge badge-amber">Character</span></td><td>Foto karakter untuk identity</td></tr>
+          <tr><td><span class="badge badge-violet">Style</span></td><td>Image style reference (opsional)</td></tr>
+          <tr><td><span class="badge badge-emerald">Location</span></td><td>Background location reference (opsional)</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subsection-title" id="empat-kolom">Empat Kolom Utama</h3>
+      <div class="card-grid" style="grid-template-columns: repeat(4, 1fr);">
+        <div class="card column-card column-violet">
+          <div class="card-icon">📖</div>
+          <div class="card-title">Storyline</div>
+          <div class="card-desc">VO text + duration per scene</div>
+          <div style="margin-top:0.5rem;"><span class="badge badge-violet">violet</span></div>
+        </div>
+        <div class="card column-card column-emerald">
+          <div class="card-icon">🖼️</div>
+          <div class="card-title">Background</div>
+          <div class="card-desc">Generate lokasi kosong</div>
+          <div style="margin-top:0.5rem;"><span class="badge badge-emerald">emerald</span></div>
+        </div>
+        <div class="card column-card column-amber">
+          <div class="card-icon">🎨</div>
+          <div class="card-title">Action Image</div>
+          <div class="card-desc">Generate karakter dalam scene</div>
+          <div style="margin-top:0.5rem;"><span class="badge badge-amber">amber</span></div>
+        </div>
+        <div class="card column-card column-blue">
+          <div class="card-icon">🎬</div>
+          <div class="card-title">Video</div>
+          <div class="card-desc">Generate animasi 5 detik</div>
+          <div style="margin-top:0.5rem;"><span class="badge badge-blue">blue</span></div>
+        </div>
+      </div>
+
+      <h3 class="subsection-title" id="image-zoom">Image Zoom Lightbox</h3>
+      <p>Klik image hasil generate → lightbox fullscreen dengan zoom:</p>
+      <table class="table">
+        <thead><tr><th>Control</th><th>Cara</th></tr></thead>
+        <tbody>
+          <tr><td>Zoom in</td><td>Tombol + atau scroll mouse up</td></tr>
+          <tr><td>Zoom out</td><td>Tombol − atau scroll mouse down</td></tr>
+          <tr><td>Reset zoom</td><td>Tombol ⊕ (maximize)</td></tr>
+          <tr><td>Pan (geser)</td><td>Drag mouse (saat zoomed)</td></tr>
+          <tr><td>Close</td><td>Tombol ×, klik backdrop, atau Esc</td></tr>
+          <tr><td>Download</td><td>Tombol download</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Section 3: Workflow -->
+    <section class="section" id="workflow">
+      <h2 class="section-title">3. Workflow Penggunaan</h2>
+      <p class="section-subtitle">12 langkah end-to-end dari start services sampai export.</p>
+
+      <div class="workflow">
+        <div class="workflow-step">
+          <div class="workflow-num">1</div>
+          <div class="workflow-content">
+            <div class="workflow-title">Start Services</div>
+            <div class="workflow-desc">Jalankan ComfyUI (8188), Proxy Qwen (9500), Proxy WAN (9200), Next.js (3000)</div>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="workflow-num">2</div>
+          <div class="workflow-content">
+            <div class="workflow-title">Upload Character References</div>
+            <div class="workflow-desc">Upload foto karakter (close-up wajah, background polos) via Reference Panel</div>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="workflow-num">3</div>
+          <div class="workflow-content">
+            <div class="workflow-title">Load JSON Storyboard</div>
+            <div class="workflow-desc">Paste atau upload JSON berisi project + scenes</div>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="workflow-num">4</div>
+          <div class="workflow-content">
+            <div class="workflow-title">Assign Character References</div>
+            <div class="workflow-desc">Assign karakter ke setiap scene (slot 1 + slot 2)</div>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="workflow-num">5</div>
+          <div class="workflow-content">
+            <div class="workflow-title">Generate All Backgrounds</div>
+            <div class="workflow-desc">Generate background untuk semua scene (~2-3 menit/scene)</div>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="workflow-num">6</div>
+          <div class="workflow-content">
+            <div class="workflow-title">Review & Fix Backgrounds</div>
+            <div class="workflow-desc">Klik zoom, cek kualitas, regenerate kalau perlu</div>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="workflow-num">7</div>
+          <div class="workflow-content">
+            <div class="workflow-title">Generate All Images</div>
+            <div class="workflow-desc">Generate action image untuk semua scene (~3-5 menit/scene)</div>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="workflow-num">8</div>
+          <div class="workflow-content">
+            <div class="workflow-title">Review & Fix Images</div>
+            <div class="workflow-desc">Klik zoom, cek anti-stacking, regenerate kalau perlu</div>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="workflow-num">9</div>
+          <div class="workflow-content">
+            <div class="workflow-title">Generate All Videos</div>
+            <div class="workflow-desc">Generate video 5 detik per scene (~5-8 menit/scene)</div>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="workflow-num">10</div>
+          <div class="workflow-content">
+            <div class="workflow-title">Review Videos</div>
+            <div class="workflow-desc">Play video, cek motion natural + no artifact</div>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="workflow-num">11</div>
+          <div class="workflow-content">
+            <div class="workflow-title">Export Final JSON</div>
+            <div class="workflow-desc">Download storyboard JSON final (semua prompt + paths)</div>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="workflow-num">12</div>
+          <div class="workflow-content">
+            <div class="workflow-title">Download All Assets</div>
+            <div class="workflow-desc">Download semua image + video per scene</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert alert-warning">
+        <span class="alert-icon">⚠️</span>
+        <div>
+          <strong>PENTING:</strong> Jangan Generate All Images sebelum assign character reference! Akan massal fail.
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Template JSON -->
+    <section class="section" id="template-json">
+      <h2 class="section-title">4. Template JSON</h2>
+      <p class="section-subtitle">Struktur JSON + template prompt siap pakai.</p>
+
+      <h3 class="subsection-title" id="json-structure">Struktur JSON</h3>
+      <div class="code-block">
+<span class="comment">// Struktur dasar JSON storyboard</span>
+{
+  <span class="string">"project"</span>: {
+    <span class="string">"title"</span>: <span class="string">"Judul Cerita"</span>,
+    <span class="string">"language"</span>: <span class="string">"id"</span>,
+    <span class="string">"aspect_ratio"</span>: <span class="string">"16:9"</span>,
+    <span class="string">"resolution"</span>: <span class="string">"1920x1080"</span>,
+    <span class="string">"duration_seconds"</span>: <span class="number">180</span>,
+    <span class="string">"style"</span>: <span class="string">"cinematic semi-realistic 2D illustration"</span>
+  },
+  <span class="string">"characters"</span>: [
+    {
+      <span class="string">"name"</span>: <span class="string">"Arman"</span>,
+      <span class="string">"role"</span>: <span class="string">"Kurir COD"</span>,
+      <span class="string">"face_description"</span>: <span class="string">"..."</span>,
+      <span class="string">"outfit_description"</span>: <span class="string">"..."</span>
+    }
+  ],
+  <span class="string">"scenes"</span>: [
+    {
+      <span class="string">"scene_id"</span>: <span class="string">"scene_001"</span>,
+      <span class="string">"scene_number"</span>: <span class="number">1</span>,
+      <span class="string">"duration"</span>: <span class="number">5</span>,
+      <span class="string">"vo"</span>: <span class="string">"Teks voice over"</span>,
+      <span class="string">"background_prompt"</span>: <span class="string">"..."</span>,
+      <span class="string">"image_prompt"</span>: <span class="string">"..."</span>,
+      <span class="string">"video_prompt"</span>: <span class="string">"..."</span>
+    }
+  ]
+}
+      </div>
+
+      <h3 class="subsection-title">Template Prompt</h3>
+
+      <h4 style="color: var(--emerald); margin: 1.5rem 0 0.5rem;">🖼️ Background Prompt</h4>
+      <div class="code-block">
+<span class="comment">// Template background (empty environment)</span>
+[LOKASI], 2D animated background, clean cartoon illustration,
+environment only, empty area, no people, no children,
+no silhouettes, cinematic lighting, [WAKTU], [CUACA],
+muted warm tones, high detail, professional composition
+
+<span class="comment">// Contoh</span>
+Indonesian residential alley at night, 2D animated background,
+clean cartoon illustration, environment only, empty street,
+no people, no silhouettes, cinematic lighting, nighttime, rainy,
+muted warm tones, high detail, professional composition
+      </div>
+
+      <h4 style="color: var(--amber); margin: 1.5rem 0 0.5rem;">🎨 Image Prompt — 2 Karakter</h4>
+      <div class="code-block">
+<span class="comment">// Template image 2-karakter (Figure 1=bg, 2+3=char)</span>
+Create a natural final scene using Figure 1 as the background.
+Use Figures 2 and 3 only for character identity, face, hair,
+clothing, body proportions, silhouette, age, and visual style.
+Keep the exact visual style as: cinematic semi-realistic 2D illustration.
+
+Change the pose of the character in Figure 2 to a new acting pose: [AKSI 1].
+Change the pose of the character in Figure 3 to a new acting pose: [AKSI 2].
+
+Place both characters naturally with clear left/right positioning.
+The final result should be a single scene, not a reference sheet.
+      </div>
+
+      <h4 style="color: var(--blue); margin: 1.5rem 0 0.5rem;">🎬 Video Prompt</h4>
+      <div class="code-block">
+<span class="comment">// Template video (WAN 2.2 i2v, 5 detik)</span>
+Keep the camera completely static (no zoom, no pan, no tilt).
+Maintain the exact composition from the input image.
+Duration: 5 seconds.
+
+[KARAKTER 1]: [gerakan subtle, 1-2 aksi maksimal].
+[KARAKTER 2]: [gerakan subtle, 1-2 aksi maksimal].
+
+Atmosphere: [environment motion: wind, dust, light flicker].
+
+Natural physics, no impossible movements, no character merging,
+no extra people appearing, no morphing.
+      </div>
+
+      <h3 class="subsection-title" id="json-template">Template JSON Kosong (Copy & Isi)</h3>
+      <div class="code-block">
+{
+  <span class="string">"project"</span>: {
+    <span class="string">"title"</span>: <span class="string">"JUDUL_CERITA"</span>,
+    <span class="string">"language"</span>: <span class="string">"id"</span>,
+    <span class="string">"aspect_ratio"</span>: <span class="string">"16:9"</span>,
+    <span class="string">"resolution"</span>: <span class="string">"1920x1080"</span>,
+    <span class="string">"duration_seconds"</span>: <span class="number">180</span>,
+    <span class="string">"style"</span>: <span class="string">"cinematic semi-realistic 2D illustration"</span>
+  },
+  <span class="string">"characters"</span>: [
+    {
+      <span class="string">"name"</span>: <span class="string">"NAMA_KARAKTER"</span>,
+      <span class="string">"role"</span>: <span class="string">"ROLE"</span>,
+      <span class="string">"face_description"</span>: <span class="string">"DESKRIPSI_WAJAH"</span>,
+      <span class="string">"outfit_description"</span>: <span class="string">"DESKRIPSI_PAKAIAN"</span>
+    }
+  ],
+  <span class="string">"scenes"</span>: [
+    {
+      <span class="string">"scene_id"</span>: <span class="string">"scene_001"</span>,
+      <span class="string">"scene_number"</span>: <span class="number">1</span>,
+      <span class="string">"duration"</span>: <span class="number">5</span>,
+      <span class="string">"vo"</span>: <span class="string">"TEKS_VOICE_OVER"</span>,
+      <span class="string">"background_prompt"</span>: <span class="string">"LOKASI, 2D animated background, clean cartoon illustration, environment only, no people, no silhouettes, cinematic lighting, WAKTU, CUACA, muted warm tones, high detail"</span>,
+      <span class="string">"image_prompt"</span>: <span class="string">"Create a natural final scene using Figure 1 as the background. Use Figure 2 only for character identity. Change the character pose to: AKSI_KARAKTER. The final result should be a single cinematic scene."</span>,
+      <span class="string">"video_prompt"</span>: <span class="string">"Keep camera static. Duration: 5 seconds. KARAKTER: GERAKAN_SUBTLE. Atmosphere: ENVIRONMENT_MOTION. Natural physics, no morphing."</span>,
+      <span class="string">"negative_prompt"</span>: <span class="string">""</span>
+    }
+  ]
+}
+      </div>
+    </section>
+
+    <!-- Section 5: Tips -->
+    <section class="section" id="tips">
+      <h2 class="section-title">5. Tips & Best Practices</h2>
+      <p class="section-subtitle">Tips untuk hasil optimal di setiap tahap.</p>
+
+      <h3 class="subsection-title">Tips Character Reference</h3>
+      <div class="tips-grid">
+        <div class="tip-do">
+          <h4>✅ DO</h4>
+          <ul>
+            <li>Close-up wajah + upper body</li>
+            <li>Background polos (putih/abu)</li>
+            <li>Pose netral frontal</li>
+            <li>Lighting merata</li>
+            <li>Resolution ≥ 768×768</li>
+          </ul>
+        </div>
+        <div class="tip-dont">
+          <h4>❌ DON'T</h4>
+          <ul>
+            <li>Full body (kepotong)</li>
+            <li>Background rame</li>
+            <li>Pose extreme</li>
+            <li>Harsh shadow</li>
+            <li>Foto real manusia</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="subsection-title">Tips Video Prompt</h3>
+      <div class="tips-grid">
+        <div class="tip-do">
+          <h4>✅ DO</h4>
+          <ul>
+            <li>"Keep camera static"</li>
+            <li>Maksimal 2 gerakan/karakter</li>
+            <li>Subtle motion (breathing)</li>
+            <li>Atmosphere motion (wind)</li>
+            <li>"no morphing, no merging"</li>
+          </ul>
+        </div>
+        <div class="tip-dont">
+          <h4>❌ DON'T</h4>
+          <ul>
+            <li>Zoom/pan camera</li>
+            <li>Complex action (running)</li>
+            <li>Dramatic motion</li>
+            <li>Multiple characters morph</li>
+            <li>Lupa anti-artifact</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="subsection-title">Tips Generate</h3>
+      <div class="card-grid">
+        <div class="card"><div class="card-icon">📦</div><div class="card-title">Batch Kecil</div><div class="card-desc">Generate 10 scene sekaligus, bukan 60</div></div>
+        <div class="card"><div class="card-icon">💾</div><div class="card-title">Cek VRAM</div><div class="card-desc">Pastikan free VRAM > 4GB sebelum generate</div></div>
+        <div class="card"><div class="card-icon">📊</div><div class="card-title">Monitor Log</div><div class="card-desc">Cek ComfyUI + proxy + Next.js saat generate</div></div>
+        <div class="card"><div class="card-icon">🔄</div><div class="card-title">Reset Kalau Stuck</div><div class="card-desc">Pakai reset-stuck-scenes.cjs kalau ada scene stuck</div></div>
+      </div>
+    </section>
+
+    <!-- Section 6: Troubleshooting -->
+    <section class="section" id="troubleshooting">
+      <h2 class="section-title">6. Troubleshooting</h2>
+      <p class="section-subtitle">Solusi untuk masalah umum.</p>
+
+      <h3 class="subsection-title">Generate Gagal</h3>
+      <table class="table">
+        <thead><tr><th>Error</th><th>Penyebab</th><th>Solusi</th></tr></thead>
+        <tbody>
+          <tr><td>fetch failed</td><td>Service tidak jalan</td><td>Start ComfyUI + proxy</td></tr>
+          <tr><td>404 Not Found</td><td>File tidak ada</td><td>Reset scene status</td></tr>
+          <tr><td>500 Internal Error</td><td>Error server</td><td>Cek log Next.js</td></tr>
+          <tr><td>timeout</td><td>Generate terlalu lama</td><td>Naikkan timeout provider</td></tr>
+          <tr><td>model not found</td><td>Model belum didownload</td><td>Download model ComfyUI</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subsection-title">Image Stuck "Running"</h3>
+      <div class="alert alert-info">
+        <span class="alert-icon">💡</span>
+        <div>
+          Jalankan script reset:<br>
+          <code style="background: var(--code-bg); padding: 0.25rem 0.5rem; border-radius: 4px;">cd D:\storyboard-kiwul && node reset-stuck-scenes.cjs</code>
+        </div>
+      </div>
+
+      <h3 class="subsection-title">Karakter Stacking/Merge</h3>
+      <div class="alert alert-success">
+        <span class="alert-icon">✅</span>
+        <div>
+          Negative prompt anti-stacking sudah otomatis aktif. Kalau masih stacking: klik <strong>Regenerate</strong> (random seed berubah).
+        </div>
+      </div>
+
+      <h3 class="subsection-title">Scene Massal Fail</h3>
+      <div class="alert alert-warning">
+        <span class="alert-icon">⚠️</span>
+        <div>
+          <strong>Penyebab:</strong> Generate All Images sebelum assign character reference.<br>
+          <strong>Solusi:</strong> Assign char ref → reset stuck → generate ulang (batch 10)
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <div style="text-align: center; padding: 2rem 0; border-top: 1px solid var(--border); margin-top: 3rem; color: var(--text-muted); font-size: 0.85rem;">
+      <p>🎬 <strong>Kiwul Storyboard Studio</strong> — Panduan Lengkap v1.0</p>
+      <p style="margin-top: 0.5rem;">Next.js 16 · TypeScript · Prisma · Qwen Edit 2509 · WAN 2.2 i2v</p>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  // Smooth scroll + active sidebar
+  document.querySelectorAll('.sidebar nav a').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Active section highlight
+  const sections = document.querySelectorAll('.section');
+  const navLinks = document.querySelectorAll('.sidebar nav a[href^="#"]');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 100;
+      if (window.pageYOffset >= sectionTop) {
+        current = section.getAttribute('id');
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + current) {
+        link.classList.add('active');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
